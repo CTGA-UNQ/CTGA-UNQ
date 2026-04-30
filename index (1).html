@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Centro de Tecnologías Genómicas Aplicadas - Universidad Nacional de Quilmes. Metagenómica, Metavirómica, Genómica y Análisis Bioinformáticos." />
+  <title>CTGA · Centro de Tecnologías Genómicas Aplicadas</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── RESET & BASE ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --azul-noche:     #050d1a;
+      --azul-profundo:  #0a1a3a;
+      --azul-medio:     #103580;
+      --azul-brillante: #1a6fd4;
+      --azul-claro:     #4a9fe8;
+      --azul-hielo:     #b8d9f7;
+      --blanco:         #f0f6ff;
+      --texto-muted:    #8ab0d4;
+      --font:           'Space Grotesk', sans-serif;
+      --mono:           'DM Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--azul-noche);
+      color: var(--blanco);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(5, 13, 26, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(26, 111, 212, 0.2);
+      padding: 0 2.5rem;
+      height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+    }
+
+    /* Reemplazá el SVG por una etiqueta <img> si preferís usar el archivo PNG:
+       <img src="assets/Logo-CTGA-condensed.png" alt="CTGA" height="36"> */
+    .nav-logo-icon { width: 36px; height: 36px; }
+
+    .nav-logo-text {
+      font-size: 15px; font-weight: 600;
+      color: var(--blanco); letter-spacing: 0.05em;
+    }
+
+    .nav-links {
+      display: flex; gap: 2.5rem; list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--texto-muted);
+      text-decoration: none;
+      font-size: 14px; font-weight: 500;
+      letter-spacing: 0.03em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--azul-claro); }
+
+    /* hamburger – mobile */
+    .nav-toggle {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; background: none; border: none; padding: 4px;
+    }
+    .nav-toggle span {
+      display: block; width: 22px; height: 2px;
+      background: var(--texto-muted); border-radius: 2px;
+      transition: background 0.2s;
+    }
+
+    /* ── HERO ── */
+    #inicio {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      position: relative;
+      padding: 100px 2.5rem 5rem;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 80% 50%, rgba(26,111,212,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 10% 80%, rgba(16,53,128,0.2) 0%, transparent 60%),
+        linear-gradient(180deg, #050d1a 0%, #070f20 100%);
+    }
+
+    .dna-decoration {
+      position: absolute; right: 4%; top: 50%;
+      transform: translateY(-50%);
+      opacity: 0.06; z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative; z-index: 1;
+      max-width: 1100px; margin: 0 auto; width: 100%;
+    }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 12px;
+      color: var(--azul-claro);
+      border: 1px solid rgba(74, 159, 232, 0.35);
+      padding: 5px 14px; border-radius: 100px;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .hero-tag::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--azul-brillante);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(0.75); }
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      font-weight: 700; line-height: 1.08;
+      letter-spacing: -0.025em; color: var(--blanco);
+      margin-bottom: 0.3rem;
+    }
+
+    h1 .highlight {
+      background: linear-gradient(135deg, var(--azul-claro) 0%, var(--azul-brillante) 55%, #8ec6f5 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-tagline {
+      font-size: 1.1rem; color: var(--texto-muted);
+      margin: 1.4rem 0 2.5rem;
+      line-height: 1.65; max-width: 520px;
+      font-style: italic; font-weight: 300;
+    }
+
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--azul-brillante);
+      color: #fff; border: none;
+      padding: 13px 30px; border-radius: 6px;
+      font-family: var(--font); font-size: 14px; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      letter-spacing: 0.02em;
+    }
+    .btn-primary:hover { background: var(--azul-claro); transform: translateY(-1px); }
+
+    .btn-outline {
+      display: inline-block;
+      background: transparent; color: var(--azul-claro);
+      border: 1px solid rgba(74,159,232,0.4);
+      padding: 13px 30px; border-radius: 6px;
+      font-family: var(--font); font-size: 14px; font-weight: 500;
+      cursor: pointer; text-decoration: none;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .btn-outline:hover {
+      border-color: var(--azul-claro);
+      background: rgba(74,159,232,0.07);
+      color: var(--blanco);
+    }
+
+    .hero-stats {
+      display: flex; gap: 3rem; margin-top: 4.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(26,111,212,0.2);
+      flex-wrap: wrap;
+    }
+
+    .stat-number {
+      font-size: 1.9rem; font-weight: 700;
+      color: var(--azul-claro); letter-spacing: -0.02em;
+    }
+    .stat-label {
+      font-size: 11px; color: var(--texto-muted);
+      letter-spacing: 0.06em; text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    /* ── SECTION BASE ── */
+    .section-wrap {
+      max-width: 1100px; margin: 0 auto;
+      padding: 6rem 2.5rem;
+    }
+
+    .sep {
+      max-width: 1100px; margin: 0 auto;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(26,111,212,0.3), transparent);
+    }
+
+    .section-label {
+      font-family: var(--mono); font-size: 11px;
+      color: var(--azul-brillante); letter-spacing: 0.15em;
+      text-transform: uppercase; margin-bottom: 0.6rem;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .section-label::before {
+      content: ''; display: inline-block;
+      width: 20px; height: 1px; background: var(--azul-brillante);
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 700; letter-spacing: -0.022em;
+      color: var(--blanco); margin-bottom: 1rem; line-height: 1.15;
+    }
+
+    .section-desc {
+      color: var(--texto-muted); font-size: 1rem; line-height: 1.75;
+      max-width: 560px; margin-bottom: 3.5rem;
+    }
+
+    /* ── SERVICIOS ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      border: 1.5px solid rgba(26,111,212,0.22);
+      border-radius: 12px; overflow: hidden;
+      gap: 1.5px;
+    }
+
+    .service-card {
+      background: rgba(10, 26, 58, 0.55);
+      padding: 2rem 1.75rem;
+      position: relative; overflow: hidden;
+      transition: background 0.3s;
+    }
+
+    .service-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--azul-brillante), transparent);
+      opacity: 0; transition: opacity 0.35s;
+    }
+
+    .service-card:hover { background: rgba(16, 53, 128, 0.32); }
+    .service-card:hover::before { opacity: 1; }
+
+    .service-icon {
+      width: 44px; height: 44px;
+      background: rgba(26,111,212,0.1);
+      border: 1px solid rgba(26,111,212,0.25);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.2rem;
+    }
+    .service-icon svg {
+      width: 20px; height: 20px;
+      stroke: var(--azul-claro); fill: none; stroke-width: 1.5;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .service-card h3 {
+      font-size: 1rem; font-weight: 600;
+      color: var(--blanco); margin-bottom: 0.6rem;
+      letter-spacing: -0.01em;
+    }
+
+    .service-card p {
+      font-size: 13px; color: var(--texto-muted); line-height: 1.65;
+    }
+
+    .service-tag {
+      display: inline-block; margin-top: 1.1rem;
+      font-family: var(--mono); font-size: 10px;
+      color: var(--azul-brillante); letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ── CONTACTO ── */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 4rem; align-items: start;
+    }
+
+    .contact-info h3 {
+      font-size: 1rem; font-weight: 600;
+      color: var(--blanco); margin-bottom: 2rem;
+    }
+
+    .contact-item {
+      display: flex; gap: 14px; align-items: flex-start;
+      margin-bottom: 1.6rem;
+    }
+
+    .contact-item-icon {
+      width: 40px; height: 40px; flex-shrink: 0;
+      background: rgba(26,111,212,0.1);
+      border: 1px solid rgba(26,111,212,0.2);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .contact-item-icon svg {
+      width: 16px; height: 16px;
+      stroke: var(--azul-claro); fill: none;
+      stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .contact-item-label {
+      font-family: var(--mono); font-size: 10px;
+      color: var(--azul-brillante); text-transform: uppercase;
+      letter-spacing: 0.1em; margin-bottom: 4px;
+    }
+    .contact-item-value {
+      font-size: 14px; color: var(--blanco); line-height: 1.55;
+    }
+    .contact-item-value a {
+      color: var(--azul-claro); text-decoration: none;
+    }
+    .contact-item-value a:hover { text-decoration: underline; }
+
+    .contact-form {
+      background: rgba(10, 26, 58, 0.5);
+      border: 1px solid rgba(26,111,212,0.2);
+      border-radius: 12px; padding: 2rem 2rem 2.2rem;
+    }
+    .contact-form h3 {
+      font-size: 1rem; font-weight: 600;
+      color: var(--blanco); margin-bottom: 1.5rem;
+    }
+
+    .form-group { margin-bottom: 1rem; }
+    .form-group label {
+      display: block; font-size: 12px;
+      color: var(--texto-muted); margin-bottom: 6px;
+      letter-spacing: 0.04em;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: rgba(5, 13, 26, 0.8);
+      border: 1px solid rgba(26,111,212,0.25);
+      border-radius: 6px; color: var(--blanco);
+      font-family: var(--font); font-size: 14px;
+      padding: 10px 14px; outline: none;
+      transition: border-color 0.2s;
+      appearance: none; -webkit-appearance: none;
+    }
+    .form-group select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238ab0d4' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+      cursor: pointer;
+    }
+    .form-group select option { background: #0a1a3a; }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color: var(--azul-brillante); }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+
+    .form-submit {
+      width: 100%; margin-top: 0.5rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid rgba(26,111,212,0.15);
+      padding: 1.75rem 2.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      max-width: 1100px; margin: 0 auto;
+      flex-wrap: wrap; gap: 0.75rem;
+    }
+    .footer-text { font-size: 12px; color: var(--texto-muted); }
+    .footer-right {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 12px; color: var(--texto-muted);
+    }
+    .footer-right svg { opacity: 0.6; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 0 1.25rem; }
+      .nav-links { display: none; }
+      .nav-toggle { display: flex; }
+
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: absolute; top: 64px; left: 0; right: 0;
+        background: rgba(5,13,26,0.97);
+        border-bottom: 1px solid rgba(26,111,212,0.2);
+        padding: 1.5rem 2rem; gap: 1.25rem;
+      }
+
+      #inicio { padding: 90px 1.25rem 4rem; }
+      .hero-content { text-align: center; }
+      .hero-tagline { margin-left: auto; margin-right: auto; }
+      .hero-cta { justify-content: center; }
+      .hero-stats { justify-content: center; gap: 2rem; }
+      .dna-decoration { display: none; }
+
+      .section-wrap { padding: 4rem 1.25rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════
+       NAVBAR
+  ══════════════════════════════ -->
+  <nav>
+    <a href="#inicio" class="nav-logo">
+      <!--
+        OPCIÓN A (actual): logo generado con SVG inline
+        OPCIÓN B (recomendada): reemplazá todo el bloque <svg> por:
+        <img src="assets/Logo-CTGA-condensed.png" alt="CTGA" height="36">
+      -->
+      <svg class="nav-logo-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <line x1="10" y1="3"  x2="10" y2="33" stroke="#1a6fd4" stroke-width="1.5"/>
+        <line x1="26" y1="3"  x2="26" y2="33" stroke="#1a6fd4" stroke-width="1.5"/>
+        <path d="M10  8 Q18 11 26  8" stroke="#4a9fe8" stroke-width="1.2" fill="none"/>
+        <path d="M10 14 Q18 17 26 14" stroke="#4a9fe8" stroke-width="1.2" fill="none"/>
+        <path d="M10 20 Q18 23 26 20" stroke="#4a9fe8" stroke-width="1.2" fill="none"/>
+        <path d="M10 26 Q18 29 26 26" stroke="#4a9fe8" stroke-width="1.2" fill="none"/>
+        <circle cx="10" cy="8"  r="2.2" fill="#1a6fd4"/>
+        <circle cx="26" cy="8"  r="1.8" fill="#4a9fe8"/>
+        <circle cx="10" cy="14" r="1.8" fill="#4a9fe8"/>
+        <circle cx="26" cy="14" r="2.2" fill="#1a6fd4"/>
+        <circle cx="10" cy="20" r="3"   fill="#1a6fd4"/>
+        <circle cx="26" cy="20" r="1.8" fill="#4a9fe8"/>
+        <circle cx="10" cy="26" r="1.8" fill="#4a9fe8"/>
+        <circle cx="26" cy="26" r="2.2" fill="#1a6fd4"/>
+      </svg>
+      <span class="nav-logo-text">CTGA</span>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+
+  <!-- ══════════════════════════════
+       HERO / INICIO
+  ══════════════════════════════ -->
+  <section id="inicio">
+    <div class="hero-bg" aria-hidden="true"></div>
+
+    <!-- ADN decorativo de fondo -->
+    <svg class="dna-decoration" width="440" height="640" viewBox="0 0 440 640" aria-hidden="true">
+      <line x1="150" y1="0"   x2="150" y2="640" stroke="#1a6fd4" stroke-width="1.8"/>
+      <line x1="290" y1="0"   x2="290" y2="640" stroke="#1a6fd4" stroke-width="1.8"/>
+      <path d="M150  50 Q220  80 290  50" stroke="#4a9fe8" stroke-width="1.4" fill="none"/>
+      <path d="M150 110 Q220 140 290 110" stroke="#4a9fe8" stroke-width="1.4" fill="none"/>
+      <path d="M150 170 Q220 200 290 170" stroke="#4a9fe8" stroke-width="1.4" fill="none"/>
+      <path d="M150 230 Q220 260 290 230" stroke="#4a9fe8" stroke-width="1.4" fill="none"/>
+      <path d="M150 290 Q220 320 290 290" stroke="#4a9fe8" stroke-width="1.4" fill="none"/>
+      <path d="M150 350 Q220 380 290 350" stroke="#4a9fe8" stroke-width="1.4" fill="none"/>
+      <path d="M150 410 Q220 440 290 410" stroke="#4a9fe8" stroke-width="1.4" fill="none"/>
+      <path d="M150 470 Q220 500 290 470" stroke="#4a9fe8" stroke-width="1.4" fill="none"/>
+      <path d="M150 530 Q220 560 290 530" stroke="#4a9fe8" stroke-width="1.4" fill="none"/>
+      <path d="M150 590 Q220 620 290 590" stroke="#4a9fe8" stroke-width="1.4" fill="none"/>
+      <circle cx="150" cy="50"  r="5"   fill="#1a6fd4"/>
+      <circle cx="290" cy="50"  r="4"   fill="#4a9fe8"/>
+      <circle cx="150" cy="110" r="4"   fill="#4a9fe8"/>
+      <circle cx="290" cy="110" r="5.5" fill="#1a6fd4"/>
+      <circle cx="150" cy="170" r="6.5" fill="#1a6fd4"/>
+      <circle cx="290" cy="170" r="4"   fill="#4a9fe8"/>
+      <circle cx="150" cy="230" r="4"   fill="#4a9fe8"/>
+      <circle cx="290" cy="230" r="5"   fill="#1a6fd4"/>
+      <circle cx="150" cy="290" r="5"   fill="#1a6fd4"/>
+      <circle cx="290" cy="290" r="4"   fill="#4a9fe8"/>
+      <circle cx="150" cy="350" r="4"   fill="#4a9fe8"/>
+      <circle cx="290" cy="350" r="6"   fill="#1a6fd4"/>
+      <circle cx="150" cy="410" r="5.5" fill="#1a6fd4"/>
+      <circle cx="290" cy="410" r="4"   fill="#4a9fe8"/>
+      <circle cx="150" cy="470" r="4"   fill="#4a9fe8"/>
+      <circle cx="290" cy="470" r="5"   fill="#1a6fd4"/>
+      <circle cx="150" cy="530" r="6"   fill="#1a6fd4"/>
+      <circle cx="290" cy="530" r="4"   fill="#4a9fe8"/>
+      <circle cx="150" cy="590" r="4"   fill="#4a9fe8"/>
+      <circle cx="290" cy="590" r="5"   fill="#1a6fd4"/>
+    </svg>
+
+    <div class="hero-content">
+      <div class="hero-tag">UNQ · Dept. de Ciencia y Tecnología</div>
+
+      <!--
+        OPCIÓN B: reemplazá los dos elementos de abajo por el logo PNG ampliado:
+        <img src="assets/Logo-CTGA-Ampliado.png" alt="Centro de Tecnologías Genómicas Aplicadas" style="max-width:420px; margin-bottom:2rem;">
+      -->
+      <h1>
+        Centro de<br>
+        Tecnologías <span class="highlight">Genómicas</span><br>
+        Aplicadas
+      </h1>
+
+      <p class="hero-tagline">
+        Genómica de precisión al servicio de la ciencia argentina
+      </p>
+
+      <div class="hero-cta">
+        <a href="#servicios" class="btn-primary">Ver servicios</a>
+        <a href="#contacto"  class="btn-outline">Contactarnos</a>
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <div class="stat-number">4</div>
+          <div class="stat-label">Líneas de servicio</div>
+        </div>
+        <div>
+          <div class="stat-number">UNQ</div>
+          <div class="stat-label">Universidad Nacional de Quilmes</div>
+        </div>
+        <div>
+          <div class="stat-number">Bernal</div>
+          <div class="stat-label">Buenos Aires, Argentina</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sep"></div>
+
+
+  <!-- ══════════════════════════════
+       SERVICIOS
+  ══════════════════════════════ -->
+  <div id="servicios" class="section-wrap">
+    <div class="section-label">Servicios</div>
+    <h2>¿Qué ofrecemos?</h2>
+    <p class="section-desc">
+      Servicios especializados en genómica y bioinformática para investigación científica,
+      desarrollo biotecnológico y aplicaciones industriales.
+    </p>
+
+    <div class="services-grid">
+
+      <!-- Metagenómica -->
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/>
+          </svg>
+        </div>
+        <h3>Metagenómica</h3>
+        <p>
+          Análisis de comunidades microbianas complejas a partir de muestras
+          ambientales, clínicas o industriales mediante secuenciación masiva.
+        </p>
+        <span class="service-tag">→ Consultar</span>
+      </div>
+
+      <!-- Metavirómica -->
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+            <path d="M5.64 5.64l2.83 2.83M15.54 15.54l2.82 2.82M5.64 18.36l2.83-2.83M15.54 8.46l2.82-2.82"/>
+          </svg>
+        </div>
+        <h3>Metavirómica</h3>
+        <p>
+          Caracterización del viroma en muestras complejas, detección de virus
+          conocidos y descripción de nuevas entidades virales.
+        </p>
+        <span class="service-tag">→ Consultar</span>
+      </div>
+
+      <!-- Genómica -->
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+            <line x1="12" y1="22.08" x2="12" y2="12"/>
+          </svg>
+        </div>
+        <h3>Genómica</h3>
+        <p>
+          Secuenciación y análisis de genomas completos o parciales de bacterias,
+          virus, hongos y eucariotas para múltiples aplicaciones.
+        </p>
+        <span class="service-tag">→ Consultar</span>
+      </div>
+
+      <!-- Bioinformática -->
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+        </div>
+        <h3>Análisis Bioinformáticos Personalizados</h3>
+        <p>
+          Desarrollo de pipelines y análisis a medida según los requerimientos
+          específicos de cada proyecto de investigación.
+        </p>
+        <span class="service-tag">→ Consultar</span>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="sep"></div>
+
+
+  <!-- ══════════════════════════════
+       CONTACTO
+  ══════════════════════════════ -->
+  <div id="contacto" class="section-wrap">
+    <div class="section-label">Contacto</div>
+    <h2>Hablemos</h2>
+    <p class="section-desc">
+      ¿Tenés un proyecto en mente o querés saber más sobre nuestros servicios?
+      Escribinos y te respondemos a la brevedad.
+    </p>
+
+    <div class="contact-layout">
+
+      <!-- Info institucional -->
+      <div class="contact-info">
+        <h3>Información de contacto</h3>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+          </div>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-value">
+              <a href="mailto:ctga.unq@gmail.com">ctga.unq@gmail.com</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <div>
+            <div class="contact-item-label">Dirección</div>
+            <div class="contact-item-value">
+              Roque Saenz Peña 352<br>
+              Bernal, Buenos Aires, Argentina
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+          </div>
+          <div>
+            <div class="contact-item-label">Institución</div>
+            <div class="contact-item-value">
+              Universidad Nacional de Quilmes<br>
+              Departamento de Ciencia y Tecnología
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /contact-info -->
+
+      <!-- Formulario
+           NOTA: Para que el formulario envíe emails reales sin servidor,
+           registrate gratis en https://formspree.io y reemplazá
+           "TU_ID_FORMSPREE" por el ID que te asignen (ej: xpwzkabd).
+           Ejemplo: action="https://formspree.io/f/xpwzkabd"
+      -->
+      <form
+        class="contact-form"
+        action="https://formspree.io/f/TU_ID_FORMSPREE"
+        method="POST"
+      >
+        <h3>Envianos un mensaje</h3>
+
+        <div class="form-group">
+          <label for="nombre">Nombre completo</label>
+          <input
+            type="text" id="nombre" name="nombre"
+            placeholder="Tu nombre" required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input
+            type="email" id="email" name="email"
+            placeholder="tu@email.com" required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="servicio">Servicio de interés</label>
+          <select id="servicio" name="servicio">
+            <option value="">Seleccioná un servicio...</option>
+            <option value="Metagenómica">Metagenómica</option>
+            <option value="Metavirómica">Metavirómica</option>
+            <option value="Genómica">Genómica</option>
+            <option value="Análisis Bioinformáticos">Análisis Bioinformáticos Personalizados</option>
+            <option value="Otro">Otro / Consulta general</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="mensaje">Mensaje</label>
+          <textarea
+            id="mensaje" name="mensaje"
+            placeholder="Describí brevemente tu proyecto o consulta..."
+            required
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary form-submit">
+          Enviar mensaje
+        </button>
+      </form>
+
+    </div>
+  </div><!-- /contacto -->
+
+
+  <!-- ══════════════════════════════
+       FOOTER
+  ══════════════════════════════ -->
+  <div style="border-top: 1px solid rgba(26,111,212,0.15); padding: 0 2.5rem;">
+    <footer>
+      <div class="footer-text">
+        © 2025 CTGA · Centro de Tecnologías Genómicas Aplicadas
+      </div>
+      <div class="footer-right">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+             stroke="#8ab0d4" stroke-width="1.5" stroke-linecap="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        </svg>
+        Universidad Nacional de Quilmes
+      </div>
+    </footer>
+  </div>
+
+
+  <!-- ══════════════════════════════
+       SCRIPTS
+  ══════════════════════════════ -->
+  <script>
+    // Menú hamburger (mobile)
+    const toggle   = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    // Cerrar menú al hacer click en un link
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // Feedback visual al enviar el formulario
+    const form = document.querySelector('.contact-form');
+    if (form) {
+      form.addEventListener('submit', () => {
+        const btn = form.querySelector('button[type="submit"]');
+        btn.textContent = 'Enviando...';
+        btn.style.opacity = '0.7';
+        btn.disabled = true;
+      });
+    }
+  </script>
+
+</body>
+</html>
